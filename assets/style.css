@@ -508,6 +508,39 @@ header.site-header {
   mix-blend-mode: multiply;
 }
 
+.hero-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  margin: 0 0 var(--sp-2);
+}
+
+.hero-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 var(--sp-4);
+}
+
+.hero-copy {
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: var(--text-sec);
+  max-width: 56ch;
+  margin: 0 0 var(--sp-2);
+}
+
+.hero-copy + .btn-row {
+  margin-top: var(--sp-3);
+}
+
 /* Proof / Stat Strip */
 .proof-strip {
   padding: var(--sp-4) 0;
