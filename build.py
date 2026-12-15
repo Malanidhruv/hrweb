@@ -92,7 +92,7 @@ def render_header(site: dict, active_path: str = "/") -> str:
     nav_items = [
         ("/", "Home"),
         ("/screener/", "Screener"),
-        ("/equity-research-internship/", "Internship"),
+        ("/careers/", "Careers"),
         ("/blog/", "Blog"),
         ("/about/", "About"),
         ("/contact/", "Contact"),
@@ -101,8 +101,8 @@ def render_header(site: dict, active_path: str = "/") -> str:
     for href, label in nav_items:
         if href == "/":
             is_active = active_path == "/"
-        elif href == "/blog/":
-            is_active = active_path.startswith("/blog/") or active_path.startswith("/careers/")
+        elif href == "/careers/":
+            is_active = active_path.startswith("/careers/") or active_path.startswith("/equity-research-internship/")
         else:
             is_active = active_path == href or (href != "/" and active_path.startswith(href))
         current = ' aria-current="page"' if is_active else ""
@@ -163,19 +163,19 @@ def render_footer(site: dict) -> str:
         '</ul>'
         '</div>'
         '<div class="footer-col">'
-        '<span class="footer-col-title">Programs</span>'
+        '<span class="footer-col-title">Careers &amp; Programs</span>'
         '<ul class="footer-links">'
-        f'<li><a href="/equity-research-internship/">{esc(prog_name)}</a></li>'
+        '<li><a href="/careers/">Careers &amp; Opportunities</a></li>'
+        '<li><a href="/equity-research-internship/">Analyst Training Track</a></li>'
         '<li><a href="/other-programs/#portfolio-manager">Portfolio Manager Program</a></li>'
         '<li><a href="/other-programs/#nism-series-viii">NISM Series VIII Preparation</a></li>'
-        '<li><a href="/equity-research-internship/#join-the-lab">Join the Lab</a></li>'
         '</ul>'
         '</div>'
         '<div class="footer-col">'
         '<span class="footer-col-title">Company &amp; Policies</span>'
         '<ul class="footer-links">'
         '<li><a href="/about/">About</a></li>'
-        '<li><a href="/careers/">Careers in Finance Guide</a></li>'
+        '<li><a href="/careers/#career-tracks">Finance Career Guide</a></li>'
         '<li><a href="/blog/">Blog &amp; Guides</a></li>'
         '<li><a href="/faq/">FAQ</a></li>'
         '<li><a href="/contact/">Contact</a></li>'
@@ -660,7 +660,7 @@ def build() -> None:
         "{{SCHEMA_TERMS}}": json.dumps([org_schema, build_breadcrumb([("Home", "/"), ("Terms of Service", "/terms/")])], ensure_ascii=False),
         "{{SCHEMA_REFUND}}": json.dumps([org_schema, build_breadcrumb([("Home", "/"), ("Refund Policy", "/refund-policy/")])], ensure_ascii=False),
         "{{SCHEMA_BLOG_INDEX}}": json.dumps([org_schema, build_breadcrumb([("Home", "/"), ("Blog", "/blog/")])], ensure_ascii=False),
-        "{{SCHEMA_CAREERS}}": json.dumps([org_schema, build_breadcrumb([("Home", "/"), ("Careers in Finance", "/careers/")])], ensure_ascii=False),
+        "{{SCHEMA_CAREERS}}": json.dumps([org_schema, build_breadcrumb([("Home", "/"), ("Careers", "/careers/")])], ensure_ascii=False),
         "{{ANALYTICS_SCRIPT}}": render_analytics(site),
         "{{ FOOTER }}": render_footer(site),
         "{{FOOTER}}": render_footer(site),
