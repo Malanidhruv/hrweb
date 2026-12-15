@@ -1,0 +1,20 @@
+# Harion Research
+
+> Financial market education, quantitative insights, and NSE/BSE research tools based in Indore, India.
+
+Harion Research empowers individuals and professionals with quantitative market insights and research-driven financial education. From analytical frameworks to real-world case studies, we help learners understand data, markets, and financial concepts.
+
+## Compliance & Positioning
+- Educational and research platform only (Udyam Registration: UDYAM-MP-22-0035155).
+- Not a SEBI-registered investment adviser or brokerage; provides no live stock tips, price targets, or buy/sell recommendations.
+- All scanner studies and live sessions use delayed End-of-Day data and reported corporate filings.
+
+## Key Pages
+- [Home](https://harionresearch.co.in/): Overview of Harion Research, Research Scanner, and Careers.
+- [Market Analysis Learning Lab (Screener)](https://harionresearch.co.in/screener/): Public NSE and BSE stock screener and educational methodology.
+- [Careers & Opportunities](https://harionresearch.co.in/careers/): Merit-based analyst and quantitative/trading strategy contributor pathways, plus 6 Indian finance career tracks.
+- [Analyst Training Track](https://harionresearch.co.in/equity-research-internship/): 60-day structured equity research training (40 free classroom lessons + weekly mentor review).
+- [Educational Research Reports](https://harionresearch.co.in/research/): Mentor-reviewed sector and financial-statement case studies.
+- [Methodology](https://harionresearch.co.in/methodology/): Process over prediction, evidence over opinion, risk first.
+- [Blog & Guides](https://harionresearch.co.in/blog/): Long-form guides on reading annual reports, financial modelling, and NISM Series VIII.
+- [About](https://harionresearch.co.in/about/) & [Contact](https://harionresearch.co.in/contact/): Official entity details (Indore, MP, India; info@harionresearch.co.in).

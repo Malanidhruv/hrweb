@@ -6,6 +6,7 @@ generates research and blog pages, and writes complete static files to dist/
 and syncs to workspace root for immediate local preview.
 """
 
+from datetime import date
 import html
 import json
 import shutil
@@ -19,7 +20,7 @@ DIST_DIR = ROOT / "dist"
 SITE_EMAIL_PLACEHOLDER = "info@harionresearch.co.in"
 GRIEVANCE_NAME_PLACEHOLDER = "Abhilash Bhoyar"
 FORM_ENDPOINT_PLACEHOLDER = "https://api.web3forms.com/submit"
-LASTMOD_DATE = "2026-10-31"
+LASTMOD_DATE = date.today().isoformat()
 
 DISCLAIMER_TEXT = (
     "Harion Research is a financial education and research platform. "
@@ -423,15 +424,34 @@ def render_methodology_filters_table(site: dict) -> str:
 
 def build_schema_org(site: dict) -> dict:
     ent = site.get("entity", {})
-    return {
+    udyam = ent.get("udyam", "UDYAM-MP-22-0035155")
+    org = {
         "@context": "https://schema.org",
-        "@type": "Organization",
+        "@type": "EducationalOrganization",
         "name": ent.get("name", "Harion Research"),
-        "description": "Harion Research is a financial education and research platform.",
+        "description": (
+            "Harion Research is an Indian financial education and quantitative market research platform "
+            "offering the Market Analysis Learning Lab (NSE/BSE stock screener), educational equity research "
+            "case studies, and merit-based finance career pathways."
+        ),
         "url": "https://harionresearch.co.in",
         "logo": "https://harionresearch.co.in/assets/logo.png",
         "telephone": ent.get("phone", "+91-7067000393"),
         "email": get_email(site),
+        "areaServed": "India",
+        "knowsAbout": [
+            "Equity Research",
+            "Quantitative Market Analysis",
+            "Indian Equity Markets (NSE and BSE)",
+            "Financial Statement Modelling",
+            "Risk Management",
+            "NISM Series VIII",
+        ],
+        "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "Udyam Registration",
+            "value": udyam,
+        },
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "3rd Floor, Silver Sanchora, R.N.T. Marg",
@@ -441,6 +461,10 @@ def build_schema_org(site: dict) -> dict:
             "addressCountry": "IN",
         },
     }
+    same_as = [str(u).strip() for u in (ent.get("same_as") or []) if str(u).strip()]
+    if same_as:
+        org["sameAs"] = same_as
+    return org
 
 
 def build_breadcrumb(items: list) -> dict:
@@ -885,7 +909,28 @@ def build() -> None:
     )
     write_out(Path("_headers"), headers_txt)
 
-    # CNAME and .nojekyll for GitHub Pages custom domain
+    # CNAME, .nojekyll, and llms.txt for GitHub Pages and AI crawlers
+    llms_txt = (
+        "# Harion Research\n\n"
+        "> Financial market education, quantitative insights, and NSE/BSE research tools based in Indore, India.\n\n"
+        "Harion Research empowers individuals and professionals with quantitative market insights and "
+        "research-driven financial education. From analytical frameworks to real-world case studies, "
+        "we help learners understand data, markets, and financial concepts.\n\n"
+        "## Compliance & Positioning\n"
+        "- Educational and research platform only (Udyam Registration: UDYAM-MP-22-0035155).\n"
+        "- Not a SEBI-registered investment adviser or brokerage; provides no live stock tips, price targets, or buy/sell recommendations.\n"
+        "- All scanner studies and live sessions use delayed End-of-Day data and reported corporate filings.\n\n"
+        "## Key Pages\n"
+        "- [Home](https://harionresearch.co.in/): Overview of Harion Research, Research Scanner, and Careers.\n"
+        "- [Market Analysis Learning Lab (Screener)](https://harionresearch.co.in/screener/): Public NSE and BSE stock screener and educational methodology.\n"
+        "- [Careers & Opportunities](https://harionresearch.co.in/careers/): Merit-based analyst and quantitative/trading strategy contributor pathways, plus 6 Indian finance career tracks.\n"
+        "- [Analyst Training Track](https://harionresearch.co.in/equity-research-internship/): 60-day structured equity research training (40 free classroom lessons + weekly mentor review).\n"
+        "- [Educational Research Reports](https://harionresearch.co.in/research/): Mentor-reviewed sector and financial-statement case studies.\n"
+        "- [Methodology](https://harionresearch.co.in/methodology/): Process over prediction, evidence over opinion, risk first.\n"
+        "- [Blog & Guides](https://harionresearch.co.in/blog/): Long-form guides on reading annual reports, financial modelling, and NISM Series VIII.\n"
+        "- [About](https://harionresearch.co.in/about/) & [Contact](https://harionresearch.co.in/contact/): Official entity details (Indore, MP, India; info@harionresearch.co.in).\n"
+    )
+    write_out(Path("llms.txt"), llms_txt)
     write_out(Path("CNAME"), "harionresearch.co.in")
     write_out(Path(".nojekyll"), "")
 
